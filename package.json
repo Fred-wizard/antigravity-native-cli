@@ -1,0 +1,67 @@
+{
+  "name": "antigravity-native-cli",
+  "version": "0.1.139-local.5",
+  "description": "Antigravity Native CLI for Magpie and OpenCode, powered by the official agy CLI Headless mode",
+  "type": "module",
+  "main": "./opencode.mjs",
+  "exports": {
+    ".": "./opencode2.mjs"
+  },
+  "files": [
+    "proc.mjs",
+    "headless-turn.mjs",
+    "Setup.cmd",
+    "Setup.ps1",
+    "ensure-agy.mjs",
+    "Windows-Setup.zh-CN.md",
+    "index.mjs",
+    "documents.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
+    "platform.mjs",
+    "install.mjs",
+    "login.mjs",
+    "mcp-server.mjs",
+    "step-usage.mjs",
+    "tool-schema.mjs",
+    "tool-budget.mjs",
+    "usage.mjs",
+    "model-ids.mjs",
+    "signin.mjs",
+    "account.mjs",
+    "import.mjs",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE.md",
+    "re2-pattern.mjs",
+    "array-items.mjs"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "antigravity",
+    "agy",
+    "acp"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fred-wizard/antigravity-native-cli.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "magpie": ">=0.1.4246"
+  },
+  "magpie": {
+    "maxConcurrency": 16
+  },
+  "homepage": "https://github.com/Fred-wizard/antigravity-native-cli",
+  "bugs": {
+    "url": "https://github.com/Fred-wizard/antigravity-native-cli/issues"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tgz
+*.zip
+*.log
+*.db
+*.sqlite*
+.env
+.env.*
+api-key.txt
+plugin-auth.json
+auth.json
+credentials.json
