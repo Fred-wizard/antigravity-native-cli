@@ -375,11 +375,11 @@ function run(file, args, { cwd, env, deadline, signal, maxOutputBytes, onTreeKil
   })
 }
 
-function supportedVersion(output) {
+function supportedVersion(output, minimumMinor, minimumPatch) {
   const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(output.trim())
   if (!match) return false
   const [major, minor, patch] = match.slice(1).map(Number)
-  return major > 1 || major === 1 && (minor > 1 || minor === 1 && patch >= 11)
+  return major > 1 || major === 1 && (minor > minimumMinor || minor === minimumMinor && patch >= minimumPatch)
 }
 
 export async function fetchUsage(agy, {
@@ -424,10 +424,12 @@ export async function fetchUsage(agy, {
         throw error
       })
       if (version.code !== 0) throw commandFailure(version.stderr)
-      if (!supportedVersion(version.stdout)) throw new UsageError("agy usage reports require a verified agy version 1.1.11 or later. Update the CLI.")
+      if (!supportedVersion(version.stdout, 1, 11)) throw new UsageError("agy usage reports require a verified agy version 1.1.11 or later. Update the CLI.")
       if (binary) versionCache.set(binary, { code: 0, stdout: version.stdout, stderr: "" })
     }
-    const result = await run(agy, ["-p", "/usage", "--output-format", "json", "--print-timeout", `${Math.max(1, Math.ceil((deadline - Date.now()) / 1000))}s`], options)
+    const args = supportedVersion(version.stdout, 5, 22) ? ["usage", "--json"]
+      : ["-p", "/usage", "--output-format", "json", "--print-timeout", `${Math.max(1, Math.ceil((deadline - Date.now()) / 1000))}s`]
+    const result = await run(agy, args, options)
     let report
     try { report = JSON.parse(result.stdout) } catch {}
     if (result.code === 0 && report?.status === "SUCCESS") return parseUsageReport(report)

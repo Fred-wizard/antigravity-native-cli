@@ -1,6 +1,6 @@
 {
   "name": "antigravity-native-cli",
-  "version": "0.1.139-local.5",
+  "version": "0.1.187-local.5",
   "description": "Antigravity Native CLI for Magpie and OpenCode, powered by the official agy CLI Headless mode",
   "type": "module",
   "main": "./opencode.mjs",
